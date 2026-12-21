@@ -1,14 +1,15 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { PhotoFrame } from "@/components/photo-frame";
 import { Page } from "@/components/page";
 import { coupleName, stories, storyHref } from "@/content/stories";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Portfolio",
-  description: `Elopements and weddings photographed by ${site.photographer} in ${site.city}.`,
-};
+export const metadata = pageMetadata({
+  title: `${site.city} elopement and wedding portfolio`,
+  description: `Real elopements and weddings photographed by ${site.photographer}, a ${site.city} wedding photographer. Browse each couple's full set of photos.`,
+  path: "/portfolio",
+});
 
 export default function PortfolioPage() {
   return (

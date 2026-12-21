@@ -16,12 +16,14 @@ export type Media = Photo | Video;
 
 export type Story = {
   id: string;
+  updatedAt: string;
   partners: [string, string];
   cover: Photo;
   media: Media[];
 };
 
 export type Package = {
+  updatedAt: string;
   name: string;
   price: number;
   photoCount: string | null;
@@ -37,6 +39,7 @@ export type PostBody = (PortableTextBlock | Gallery)[];
 export type Post = {
   title: string;
   slug: string;
+  updatedAt: string;
   publishedAt: string;
   excerpt: string;
   cover: Photo;
@@ -52,12 +55,12 @@ type Cms = {
     email: string;
     instagram: string | null;
     description: string;
-    shareImage: Photo | null;
   };
-  home: { heroImage: Photo; heroImageMobile: Photo | null; heroTitle: string; featured: Story[] };
+  home: { updatedAt: string; heroImage: Photo; heroImageMobile: Photo | null; heroTitle: string; featured: Story[] };
   stories: Story[];
   packages: Package[];
   packagesPage: {
+    updatedAt: string;
     additionalHourPrice: number | null;
     included: string[];
     steps: { title: string; text: string }[];
@@ -67,6 +70,7 @@ type Cms = {
   };
   posts: Post[];
   about: {
+    updatedAt: string;
     photo: Photo;
     statement: string;
     intro: PortableTextBlock[];
@@ -74,7 +78,7 @@ type Cms = {
     widePhoto: Photo | null;
     facts: { label: string; value: string }[];
   };
-  contact: { title: string; intro: string | null; photo: Photo | null };
+  contact: { updatedAt: string; title: string; intro: string | null; photo: Photo | null };
 };
 
 export const cms = data as unknown as Cms;

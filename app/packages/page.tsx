@@ -1,18 +1,32 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { PackageList } from "@/components/package-list";
 import { Page } from "@/components/page";
 import { TextSection } from "@/components/text-section";
-import { bookingPhoto, bookingSteps, includedInEveryPackage, questions, questionsPhoto } from "@/content/packages";
+import {
+  bookingPhoto,
+  bookingSteps,
+  formatDkk,
+  includedInEveryPackage,
+  packages,
+  questions,
+  questionsPhoto,
+} from "@/content/packages";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import { packagesData } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "Packages",
-  description: `Elopement and wedding photography packages in ${site.city}, from a City Hall ceremony to the full day.`,
-};
+const startingPrice = Math.min(...packages.map((item) => item.price));
+
+export const metadata = pageMetadata({
+  title: `${site.city} wedding photography packages and prices`,
+  description: `${site.city} wedding and elopement photography from ${formatDkk(startingPrice)} for a City Hall ceremony, up to the full day. Compare prices, hours and photos.`,
+  path: "/packages",
+});
 
 export default function PackagesPage() {
   return (
-    <Page title="Packages">
+    <Page title="Wedding photography packages">
+      <JsonLd data={packagesData()} />
       <PackageList />
 
       <TextSection id="included" title="Included">

@@ -1,10 +1,13 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { Page } from "@/components/page";
 import { PhotoFrame } from "@/components/photo-frame";
 import { PostText } from "@/components/rich-text";
 import { findPost, nextPost, postHref, posts } from "@/content/posts";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbData, postData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -20,11 +23,12 @@ async function postFrom(params: PageProps<"/blog/[slug]">["params"]) {
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const post = await postFrom(params);
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.excerpt,
-    openGraph: { images: [post.cover.src], type: "article", publishedTime: post.publishedAt },
-  };
+    path: postHref(post),
+    article: { publishedTime: post.publishedAt, modifiedTime: post.updatedAt },
+  });
 }
 
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
@@ -33,6 +37,13 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
   return (
     <Page title={post.title}>
+      <JsonLd data={postData(post)} />
+      <JsonLd
+        data={breadcrumbData([
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: postHref(post) },
+        ])}
+      />
       <PhotoFrame
         photo={post.cover}
         shape="landscape"

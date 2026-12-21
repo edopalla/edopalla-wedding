@@ -27,20 +27,20 @@ const imageUrl = createImageUrlBuilder({ projectId, dataset });
 
 const photoFields = `_type, alt, crop, hotspot, asset->{_id, url, metadata{dimensions{width, height}}}`;
 const mediaFields = `_type, alt, _type == "photo" => {${photoFields}}, _type == "video" => {"asset": file.asset->{_id, url, extension, size}}`;
-const storyFields = `"id": slug.current, "partners": [partnerOne, partnerTwo], cover{${photoFields}}, media[]{${mediaFields}}`;
+const storyFields = `"id": slug.current, "updatedAt": _updatedAt, "partners": [partnerOne, partnerTwo], cover{${photoFields}}, media[]{${mediaFields}}`;
 
 const query = `{
-  "settings": *[_id == "settings"][0]{title, wordmark, photographer, city, email, instagram, description, shareImage{${photoFields}}},
-  "home": *[_id == "home"][0]{heroImage{${photoFields}}, heroImageMobile{${photoFields}}, heroTitle, "featured": featuredStories[]->{${storyFields}}},
+  "settings": *[_id == "settings"][0]{title, wordmark, photographer, city, email, instagram, description},
+  "home": *[_id == "home"][0]{"updatedAt": _updatedAt, heroImage{${photoFields}}, heroImageMobile{${photoFields}}, heroTitle, "featured": featuredStories[]->{${storyFields}}},
   "stories": *[_type == "story" && defined(slug.current)] | order(orderRank){${storyFields}},
-  "packages": *[_type == "package"] | order(orderRank){name, price, photoCount, duration, description, photo{${photoFields}}},
-  "packagesPage": *[_id == "packagesPage"][0]{additionalHourPrice, included, steps[]{title, text}, questions[]{question, answer}, bookingPhoto{${photoFields}}, questionsPhoto{${photoFields}}},
+  "packages": *[_type == "package"] | order(orderRank){"updatedAt": _updatedAt, name, price, photoCount, duration, description, photo{${photoFields}}},
+  "packagesPage": *[_id == "packagesPage"][0]{"updatedAt": _updatedAt, additionalHourPrice, included, steps[]{title, text}, questions[]{question, answer}, bookingPhoto{${photoFields}}, questionsPhoto{${photoFields}}},
   "posts": *[_type == "post" && defined(slug.current)] | order(publishedAt desc){
-    title, "slug": slug.current, publishedAt, excerpt, cover{${photoFields}},
+    title, "slug": slug.current, "updatedAt": _updatedAt, publishedAt, excerpt, cover{${photoFields}},
     body[]{..., _type == "gallery" => {"items": items[]{${mediaFields}}}}
   },
-  "about": *[_id == "about"][0]{photo{${photoFields}}, statement, intro, approach, widePhoto{${photoFields}}, facts[]{label, value}},
-  "contact": *[_id == "contact"][0]{title, intro, photo{${photoFields}}}
+  "about": *[_id == "about"][0]{"updatedAt": _updatedAt, photo{${photoFields}}, statement, intro, approach, widePhoto{${photoFields}}, facts[]{label, value}},
+  "contact": *[_id == "contact"][0]{"updatedAt": _updatedAt, title, intro, photo{${photoFields}}}
 }`;
 
 const keptFiles = new Set();
@@ -113,7 +113,7 @@ async function localMediaList(items) {
 }
 
 async function localStory(story) {
-  return { id: story.id, partners: story.partners, cover: await localPhoto(story.cover), media: await localMediaList(story.media) };
+  return { id: story.id, updatedAt: story.updatedAt, partners: story.partners, cover: await localPhoto(story.cover), media: await localMediaList(story.media) };
 }
 
 async function localBody(body) {
@@ -150,8 +150,9 @@ async function main() {
   const packagesPage = required(data.packagesPage, "Packages page");
 
   const content = {
-    settings: { ...settings, shareImage: await localPhoto(settings.shareImage) },
+    settings,
     home: {
+      updatedAt: home.updatedAt,
       heroImage: await localPhoto(home.heroImage),
       heroImageMobile: await localPhoto(home.heroImageMobile),
       heroTitle: home.heroTitle,
@@ -160,6 +161,7 @@ async function main() {
     stories: await Promise.all(data.stories.map(localStory)),
     packages: await Promise.all(data.packages.map(async (item) => ({ ...item, photo: await localPhoto(item.photo) }))),
     packagesPage: {
+      updatedAt: packagesPage.updatedAt,
       additionalHourPrice: packagesPage.additionalHourPrice ?? null,
       included: packagesPage.included ?? [],
       steps: packagesPage.steps ?? [],

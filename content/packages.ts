@@ -2,6 +2,8 @@ import { cms } from "./cms";
 
 export const packages = cms.packages;
 
+export const packagesUpdatedAt = [cms.packagesPage, ...packages].map((item) => item.updatedAt).toSorted().at(-1);
+
 export const additionalHourDkk = cms.packagesPage.additionalHourPrice;
 
 export const includedInEveryPackage = cms.packagesPage.included;

@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import { InquiryForm } from "@/components/inquiry-form";
 import { Page } from "@/components/page";
 import { PhotoFrame } from "@/components/photo-frame";
 import { EmailLink } from "@/components/sections/contact";
 import { contact } from "@/content/pages";
-import { site } from "@/lib/site";
+import { inquiryPath, site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Check your date with ${site.photographer}, elopement and wedding photographer in ${site.city}.`,
-};
+export const metadata = pageMetadata({
+  title: `Book your ${site.city} wedding photographer`,
+  description: `Check your date with ${site.photographer}, elopement and wedding photographer in ${site.city}. Send your date and plans and get a reply with availability.`,
+  path: inquiryPath,
+});
 
 export default function ContactPage() {
   return (

@@ -17,17 +17,7 @@ const text = Schibsted_Grotesk({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.city} elopement and wedding photographer | ${site.name}`,
-    template: `%s | ${site.name}`,
-  },
-  description: site.description,
-  openGraph: {
-    title: site.name,
-    description: site.description,
-    images: site.shareImage ? [site.shareImage.src] : undefined,
-    type: "website",
-  },
+  title: { default: site.name, template: `%s | ${site.wordmark}` },
 };
 
 export const viewport: Viewport = {

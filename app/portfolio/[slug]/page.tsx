@@ -2,9 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PhotoGallery } from "@/components/photo-gallery";
+import { JsonLd } from "@/components/json-ld";
 import { Page } from "@/components/page";
 import { coupleName, findStory, nextStory, stories, storyHref } from "@/content/stories";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { breadcrumbData, photosIn, storyData } from "@/lib/structured-data";
 
 export const dynamicParams = false;
 
@@ -20,11 +23,11 @@ async function storyFrom(params: PageProps<"/portfolio/[slug]">["params"]) {
 
 export async function generateMetadata({ params }: PageProps<"/portfolio/[slug]">): Promise<Metadata> {
   const story = await storyFrom(params);
-  return {
-    title: coupleName(story),
-    description: `${coupleName(story)}, photographed by ${site.photographer}.`,
-    openGraph: { images: [story.cover.src] },
-  };
+  return pageMetadata({
+    title: `${coupleName(story)}, photographed by ${site.photographer}`,
+    description: `${photosIn(story.media).length} photos of ${coupleName(story)} by ${site.photographer}, elopement and wedding photographer based in ${site.city}.`,
+    path: storyHref(story),
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/portfolio/[slug]">) {
@@ -33,6 +36,13 @@ export default async function ProjectPage({ params }: PageProps<"/portfolio/[slu
 
   return (
     <Page title={coupleName(story)}>
+      <JsonLd data={storyData(story)} />
+      <JsonLd
+        data={breadcrumbData([
+          { name: "Portfolio", path: "/portfolio" },
+          { name: coupleName(story), path: storyHref(story) },
+        ])}
+      />
       <div className="col-span-12">
         <PhotoGallery items={story.media} />
       </div>

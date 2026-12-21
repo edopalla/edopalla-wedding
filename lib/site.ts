@@ -4,14 +4,13 @@ const { settings } = cms;
 
 export const site = {
   name: settings.title,
-  url: "https://eternaphotography.com",
+  url: "https://eternacph.com",
   wordmark: settings.wordmark,
   photographer: settings.photographer,
   city: settings.city,
   email: settings.email,
   instagram: settings.instagram,
   description: settings.description,
-  shareImage: settings.shareImage,
 };
 
 const inquiryBody = ["Date:", "Place:", "About us:"].join("\n\n");

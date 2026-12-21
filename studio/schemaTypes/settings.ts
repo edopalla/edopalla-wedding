@@ -21,12 +21,6 @@ export const settings = defineType({
       description: "Shown under the site name in search results.",
       validation: (rule) => rule.required().max(160),
     }),
-    defineField({
-      name: "shareImage",
-      title: "Share image",
-      type: "photo",
-      description: "Shown when the site is shared in messages and on social media.",
-    }),
   ],
   preview: { prepare: () => ({ title: "Site settings" }) },
 });

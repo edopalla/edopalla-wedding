@@ -1,14 +1,15 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { Page } from "@/components/page";
 import { PhotoFrame } from "@/components/photo-frame";
 import { postHref, posts } from "@/content/posts";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: `Guides and stories about eloping and getting married in ${site.city}.`,
-};
+export const metadata = pageMetadata({
+  title: `${site.city} elopement and wedding guides`,
+  description: `Guides to eloping and getting married in ${site.city}: how City Hall weddings work, where to take photos and what to wear, by ${site.photographer}.`,
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (

@@ -1,19 +1,23 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { Page } from "@/components/page";
 import { PhotoFrame } from "@/components/photo-frame";
 import { Paragraphs } from "@/components/rich-text";
 import { TextSection } from "@/components/text-section";
 import { about } from "@/content/pages";
 import { site } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import { aboutData } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `${site.photographer} is an elopement and wedding photographer based in ${site.city}.`,
-};
+export const metadata = pageMetadata({
+  title: `${site.photographer}, ${site.city} wedding photographer`,
+  description: `Meet ${site.photographer}, the ${site.city} elopement and wedding photographer behind ${site.name}, and what to expect on the day.`,
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <Page title={site.photographer}>
+      <JsonLd data={aboutData(about.photo)} />
       <PhotoFrame
         photo={about.photo}
         shape="portrait"
