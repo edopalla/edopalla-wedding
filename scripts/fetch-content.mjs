@@ -39,7 +39,7 @@ const query = `{
     title, "slug": slug.current, "updatedAt": _updatedAt, publishedAt, excerpt, cover{${photoFields}},
     body[]{..., _type == "gallery" => {"items": items[]{${mediaFields}}}}
   },
-  "about": *[_id == "about"][0]{"updatedAt": _updatedAt, photo{${photoFields}}, statement, intro, approach, widePhoto{${photoFields}}, facts[]{label, value}},
+  "about": *[_id == "about"][0]{"updatedAt": _updatedAt, photo{${photoFields}}, statement, intro, otherWork, approach, widePhoto{${photoFields}}, facts[]{label, value}},
   "contact": *[_id == "contact"][0]{"updatedAt": _updatedAt, title, intro, photo{${photoFields}}}
 }`;
 

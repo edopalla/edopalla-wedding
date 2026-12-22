@@ -74,6 +74,7 @@ type Cms = {
     photo: Photo;
     statement: string;
     intro: PortableTextBlock[];
+    otherWork: string | null;
     approach: PortableTextBlock[];
     widePhoto: Photo | null;
     facts: { label: string; value: string }[];

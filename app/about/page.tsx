@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <Page title={site.photographer}>
-      <JsonLd data={aboutData(about.photo)} />
+      <JsonLd data={aboutData(about.photo, about.otherWork)} />
       <PhotoFrame
         photo={about.photo}
         shape="portrait"
@@ -28,6 +28,16 @@ export default function AboutPage() {
       <div className="col-span-12 mt-(--heading-gap) flex flex-col gap-(--heading-gap) md:col-span-5 md:col-start-8 md:mt-0">
         <p className="font-display text-display-lg text-balance">{about.statement}</p>
         <Paragraphs value={about.intro} className="max-w-[44ch]" />
+        {about.otherWork && (
+          <a
+            href={about.otherWork}
+            className="link-underline self-start font-display text-display-sm"
+            rel="noopener"
+            target="_blank"
+          >
+            My fashion and portrait work
+          </a>
+        )}
       </div>
 
       {about.approach.length > 0 && (

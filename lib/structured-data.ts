@@ -27,7 +27,7 @@ function priceRange() {
   return `DKK ${Math.min(...prices)} to ${Math.max(...prices)}`;
 }
 
-function photographer(portrait?: Photo) {
+function photographer(portrait?: Photo, otherWork?: string | null) {
   return {
     "@type": "Person",
     "@id": photographerId,
@@ -36,6 +36,7 @@ function photographer(portrait?: Photo) {
     url: absoluteUrl("/about"),
     worksFor: { "@id": businessId },
     ...(portrait && { image: photoUrl(portrait) }),
+    ...(otherWork && { sameAs: [otherWork] }),
   };
 }
 
@@ -99,12 +100,12 @@ export function homeData(cover: Photo) {
   };
 }
 
-export function aboutData(portrait: Photo) {
+export function aboutData(portrait: Photo, otherWork: string | null) {
   return {
     "@context": context,
     "@type": "ProfilePage",
     url: absoluteUrl("/about"),
-    mainEntity: photographer(portrait),
+    mainEntity: photographer(portrait, otherWork),
   };
 }
 

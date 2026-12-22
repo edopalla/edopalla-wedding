@@ -84,6 +84,12 @@ export const about = defineType({
       of: paragraphs,
       description: "Also shown on the homepage.",
     }),
+    defineField({
+      name: "otherWork",
+      title: "Fashion and portrait website",
+      type: "url",
+      description: "Linked under the introduction on the About page. Leave empty to hide the link.",
+    }),
     defineField({ name: "approach", title: "How I work", type: "array", of: paragraphs }),
     defineField({ name: "widePhoto", title: "Wide photo", type: "photo" }),
     defineField({
