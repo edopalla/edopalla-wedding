@@ -27,6 +27,13 @@ function priceRange() {
   return `DKK ${Math.min(...prices)} to ${Math.max(...prices)}`;
 }
 
+const creator = {
+  "@type": "Person",
+  "@id": photographerId,
+  name: site.photographer,
+  url: absoluteUrl("/about"),
+};
+
 function photographer(portrait?: Photo, otherWork?: string | null) {
   return {
     "@type": "Person",
@@ -61,7 +68,7 @@ function imageObject(photo: Photo) {
     "@type": "ImageObject",
     contentUrl: photoUrl(photo),
     ...(photo.alt && { caption: photo.alt }),
-    creator: { "@id": photographerId },
+    creator,
     creditText: site.name,
   };
 }
@@ -126,7 +133,7 @@ export function storyData(story: Story) {
     name: coupleName(story),
     url: absoluteUrl(storyHref(story)),
     dateModified: story.updatedAt,
-    creator: { "@id": photographerId },
+    creator,
     image: photosIn(story.media).map(imageObject),
   };
 }
@@ -142,7 +149,7 @@ export function postData(post: Post) {
     dateModified: post.updatedAt,
     inLanguage: "en",
     mainEntityOfPage: absoluteUrl(postHref(post)),
-    author: { "@type": "Person", "@id": photographerId, name: site.photographer, url: absoluteUrl("/about") },
+    author: creator,
     publisher: { "@type": "Organization", "@id": businessId, name: site.name, logo: absoluteUrl("/apple-icon.png") },
   };
 }
