@@ -3,7 +3,7 @@ import { packages } from "@/content/packages";
 import { postHref } from "@/content/posts";
 import { coupleName, storyHref } from "@/content/stories";
 import photoVariantLoader from "./image-loader";
-import { site } from "./site";
+import { photoUsePath, site } from "./site";
 
 const businessId = `${site.url}/#business`;
 const photographerId = `${site.url}/#photographer`;
@@ -70,6 +70,9 @@ function imageObject(photo: Photo) {
     ...(photo.alt && { caption: photo.alt }),
     creator,
     creditText: site.name,
+    copyrightNotice: site.copyright,
+    license: absoluteUrl(photoUsePath),
+    acquireLicensePage: absoluteUrl(photoUsePath),
   };
 }
 

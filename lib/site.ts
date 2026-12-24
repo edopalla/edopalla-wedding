@@ -11,6 +11,7 @@ export const site = {
   email: settings.email,
   instagram: settings.instagram,
   description: settings.description,
+  copyright: `© ${settings.photographer}`,
 };
 
 const inquiryBody = ["Date:", "Place:", "About us:"].join("\n\n");
@@ -20,6 +21,8 @@ export const emailHref = `mailto:${site.email}?subject=${encodeURIComponent(
 )}&body=${encodeURIComponent(inquiryBody)}`;
 
 export const inquiryPath = "/contact";
+
+export const photoUsePath = "/photo-use";
 
 export type NavItem = { label: string; href: string };
 

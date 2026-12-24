@@ -4,6 +4,7 @@ import { about, contact, home } from "@/content/pages";
 import { packages, packagesUpdatedAt } from "@/content/packages";
 import { postHref, posts } from "@/content/posts";
 import { stories, storyHref } from "@/content/stories";
+import { photoUsePath } from "@/lib/site";
 import { absoluteUrl, photosIn, photoUrl } from "@/lib/structured-data";
 
 export const dynamic = "force-static";
@@ -28,5 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...posts.map((post) => entry(postHref(post), post.updatedAt, [post.cover])),
     entry("/about", about.updatedAt, [about.photo]),
     entry("/contact", contact.updatedAt),
+    entry(photoUsePath, undefined),
   ];
 }
